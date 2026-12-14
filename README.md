@@ -35,7 +35,7 @@ harness-tier23:
 ## Layout
 
 - `charly.yml` — the `check-tier23-layer` candy entity (description, `require`,
-  `distro`, port, `service`, plan).
+  `distro`, `provide`, `service`, plan).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
