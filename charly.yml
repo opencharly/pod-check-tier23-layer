@@ -13,8 +13,9 @@ check-tier23-layer:
                     - python3
                     - iproute
                     - procps-ng
-        port:
-            - 8080
+        provide:
+            endpoint:
+                port-8080: {port: 8080}
         service:
             - name: bench-http
               exec: "/usr/bin/python3 -m http.server --bind 0.0.0.0 --directory /srv/bench 8080"

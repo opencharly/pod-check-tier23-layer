@@ -3,14 +3,14 @@
 Standalone candy repo for the `check-tier23-layer` candy — a benchmark fixture
 placing tier 2 (HTTP server on `8080`) + tier 3 (`curl` + a persistent version
 marker) in a shared pod. The entire candy lives in `charly.yml` at the repo root:
-the `check-tier23-layer:` entity with its `require`, `distro`, port, `service`,
+the `check-tier23-layer:` entity with its `require`, `distro`, `provide`, `service`,
 and `plan:`. There is no source tree — the served files are authored inline in
 the plan.
 
 Canonical files:
 
 - `charly.yml` — the `check-tier23-layer` candy entity (description, `require`,
-  `distro`, port, `service`, `plan`).
+  `distro`, `provide`, `service`, `plan`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
@@ -45,7 +45,7 @@ when that lands, add the owning skill here.
 - Edit the `check-tier23-layer:` candy entity in `charly.yml`. The served
   `index.html` / `version.txt` content and the `bench-http` service are the
   product.
-- Keep the `HOST_PORT:8080` checks aligned with the declared `port:` if the port
+- Keep the `HOST_PORT:8080` checks aligned with the declared `provide.endpoint` if the port
   moves.
 
 ## Landing
